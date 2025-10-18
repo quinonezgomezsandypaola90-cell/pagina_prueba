@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi primera página web — Proyecto Ambiental</title>
+
+  <!-- Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <!-- Íconos de Font Awesome (funcionando correctamente) -->
+  <link href="https://use.fontawesome.com/releases/v6.5.0/css/all.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink: #ffc8dd;
+      --hot-pink: #ffafcc;
+      --lavender: #bde0fe;
+      --mint: #cdeccd;
+      --lilac: #cdb4db;
+      --ink: #3a3a3a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Quicksand", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fff 0%, var(--lavender) 50%, var(--pink) 100%);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 28px 20px 10px;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-family: "Pacifico", cursive;
+      font-size: 2rem;
+      color: #8a4a86;
+      margin: 0 0 14px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 16px 18px;
+    }
+
+    .tab {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      color: #5a4a6a;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+      transition: all 0.2s ease;
+    }
+
+    .tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .tab:nth-child(1) {
+      background: linear-gradient(135deg, var(--pink), var(--hot-pink));
+      color: #553a52;
+    }
+
+    .tab:nth-child(2) {
+      background: linear-gradient(135deg, var(--lavender), #d5e6ff);
+      color: #37425a;
+    }
+
+    .tab:nth-child(3) {
+      background: linear-gradient(135deg, var(--mint), #eaf8ea);
+      color: #365143;
+    }
+
+    .tab:nth-child(4) {
+      background: linear-gradient(135deg, var(--lilac), #e9d9f1);
+      color: #4a3452;
+    }
+
+    .tab:nth-child(5) {
+      background: linear-gradient(135deg, #ffe5f1, #ffd8e8);
+      color: #5a4050;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1000px;
+      margin: 16px auto 28px;
+      padding: 0 18px 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 20px;
+      background: linear-gradient(90deg, var(--lilac), var(--pink));
+      color: #4a2f4e;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    thead th {
+      background: #f7ecf9;
+      color: #4a2f4e;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-top: 1px solid #f1e5f5;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #fff8ff;
+    }
+
+    footer {
+      margin-top: auto;
+      background: #fff7fb;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 14px 10px 6px;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--lavender), var(--pink));
+      color: #4a2f4e;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.07);
+      transition: transform 0.15s ease;
+      font-size: 18px;
+    }
+
+    .social:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer-main {
+      text-align: center;
+      padding: 14px 16px 22px;
+      color: #6b4e64;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 540px) {
+      .brand-title {
+        font-size: 1.6rem;
+      }
+      .tab {
+        padding: 9px 14px;
+        font-size: 0.95rem;
+      }
+      .social {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="brand-title">Mi primera página web — Proyecto Ambiental</h1>
+    <nav>
+      <a class="tab" href="#inicio">Inicio</a>
+      <a class="tab" href="#proyecto">Proyecto</a>
+      <a class="tab" href="#flores">Flores</a>
+      <a class="tab" href="#galeria">Galería</a>
+      <a class="tab" href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="flores" class="card">
+      <div class="card-header">Tabla de flores</div>
+      <div class="content">
+        <table aria-label="Tabla con nombres de flores">
+          <thead>
+            <tr>
+              <th>Nombre común</th>
+              <th>Color principal</th>
+              <th>Hábitat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rosa</td><td>Rosa / Rojo</td><td>Jardines templados</td></tr>
+            <tr><td>Tulipán</td><td>Amarillo / Rojo</td><td>Praderas y parques</td></tr>
+            <tr><td>Girasol</td><td>Amarillo</td><td>Zonas soleadas</td></tr>
+            <tr><td>Lirio</td><td>Blanco / Naranja</td><td>Jardines húmedos</td></tr>
+            <tr><td>Margarita</td><td>Blanco</td><td>Campos abiertos</td></tr>
+            <tr><td>Lavanda</td><td>Violeta</td><td>Climas mediterráneos</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <a class="social" href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a class="social" href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a class="social" href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a class="social" href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <div class="footer-main">
+      <strong>EcoFlor 🌸 — Jardinería y Conservación Ambiental</strong><br />
+      📍 Dirección: Calle de la Naturaleza 123, Bogotá, Colombia<br />
+      📞 Teléfono: +57 320 456 7890<br />
+      📧 Correo: contacto@ecoflor.com<br />
+      🕒 Horario: Lunes a Viernes, 8:00 am - 5:00 pm<br />
+      <br />
+      © 2025 Proyecto Ambiental
+    </div>
+  </footer>
+
+</body>
+</html>
